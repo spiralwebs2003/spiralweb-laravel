@@ -9,7 +9,7 @@ This repository is also a reusable Laravel project template. It keeps custom app
 After this repository has been pushed to GitHub:
 
 ```bash
-composer create-project spiralweb/spiralweb-template my-new-project
+composer create-project spiralweb/spiralweb-laravel my-new-project
 cd my-new-project
 copy .env.example .env
 php artisan key:generate
