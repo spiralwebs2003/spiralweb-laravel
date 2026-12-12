@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/spiralweb-template",
+    "name": "spiralweb/mural-inspection-template",
     "type": "project",
     "description": "Reusable Laravel 12 mural inspection template based on the Laravel and Breeze-style application structure.",
     "keywords": ["laravel", "breeze", "mural", "inspection", "template"],
