@@ -33,6 +33,21 @@
         <a class="button secondary" href="{{ route('reports.export.excel', request()->query()) }}">Export Excel</a>
     </div>
 </div>
+<div class="card filter-card">
+    <div class="page-actions">
+        <div>
+            <strong>Import topics</strong>
+            <div class="subtext">Upload .xlsx, .xls, or .csv files.</div>
+        </div>
+        <a class="button secondary" href="{{ route('reports.import.template') }}">Download Template</a>
+    </div>
+    <form method="POST" action="{{ route('reports.import') }}" enctype="multipart/form-data" class="search">
+        @csrf
+        <input type="file" name="import_file" accept=".xlsx,.xls,.csv" required>
+        <button type="submit" class="button primary">Import File</button>
+    </form>
+    @error('import_file')<small class="field-error">{{ $message }}</small>@enderror
+</div>
 <div class="card table-card">
     <table>
         <thead><tr><th>Topic Code</th><th>Topic Name</th><th>Category</th><th>Record Date</th><th>Condition</th><th>Affected</th><th>Priority</th></tr></thead>

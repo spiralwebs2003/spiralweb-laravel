@@ -3,7 +3,7 @@
     "name": "spiralweb/spiralweb-laravel",
     "type": "project",
     "description": "Reusable generic Laravel 12 CRUD template based on the Laravel and Breeze-style application structure.",
-    "keywords": ["laravel", "breeze", "mural", "inspection", "template"],
+    "keywords": ["laravel", "breeze", "crud", "import", "export", "template"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

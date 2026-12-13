@@ -16,4 +16,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export/pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
     Route::get('/reports/export/excel', [ReportController::class, 'exportExcel'])->name('reports.export.excel');
+    Route::post('/reports/import', [ReportController::class, 'import'])->name('reports.import');
+    Route::get('/reports/import/template', [ReportController::class, 'downloadImportTemplate'])->name('reports.import.template');
 });

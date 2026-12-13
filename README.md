@@ -103,3 +103,16 @@ Open `http://127.0.0.1:8000`.
 - Email: `admin@example.local`
 - Username: `admin`
 - Password: `Admin123!`
+
+## Import and export
+
+- Open **Reports** to upload `.xlsx`, `.xls`, or `.csv` files.
+- Download **Topic Import Template** for the required column names.
+- Import updates existing records with the same topic code and record date.
+- PDF and Excel exports respect the selected report filters.
+
+Import column names:
+
+```text
+Topic Code | Topic Name | Category | Record Date | Condition | Affected (%) | Record Notes
+```
