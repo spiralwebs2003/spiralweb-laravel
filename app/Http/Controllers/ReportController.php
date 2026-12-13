@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MuralInspection;
+use App\Models\Topic;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -13,44 +13,44 @@ class ReportController extends Controller
     public function index(Request $request)
     {
         $query = $this->filteredQuery($request);
-        $inspections = $query->latest('inspection_date')->latest('id')->get();
+        $topics = $query->latest('record_date')->latest('id')->get();
 
-        $muralCodes = MuralInspection::query()->distinct()->orderBy('mural_code')->pluck('mural_code');
-        $siteTypes = ['Park', 'School', 'Public Market', 'Community Center'];
+        $topicCodes = Topic::query()->distinct()->orderBy('topic_code')->pluck('topic_code');
+        $categories = ['Category A', 'Category B', 'Category C', 'Category D'];
         $priorities = ['Routine', 'Scheduled', 'Urgent'];
 
-        return view('reports.index', compact('inspections', 'muralCodes', 'siteTypes', 'priorities'));
+        return view('reports.index', compact('topics', 'topicCodes', 'categories', 'priorities'));
     }
 
     public function exportPdf(Request $request)
     {
-        $inspections = $this->filteredQuery($request)->latest('inspection_date')->latest('id')->get();
-        $pdf = Pdf::loadView('reports.pdf', ['inspections' => $inspections])
+        $topics = $this->filteredQuery($request)->latest('record_date')->latest('id')->get();
+        $pdf = Pdf::loadView('reports.pdf', ['topics' => $topics])
             ->setPaper('a4', 'landscape');
 
-        return $pdf->download('mural-inspection-report.pdf');
+        return $pdf->download('topic-report.pdf');
     }
 
     public function exportExcel(Request $request)
     {
-        $inspections = $this->filteredQuery($request)->latest('inspection_date')->latest('id')->get();
+        $topics = $this->filteredQuery($request)->latest('record_date')->latest('id')->get();
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Inspection Report');
-        $headers = ['Mural Code', 'Mural Name', 'Site Type', 'Inspection Date', 'Condition', 'Affected Area (%)', 'Follow-up Priority'];
+        $sheet->setTitle('Topic Report');
+        $headers = ['Topic Code', 'Topic Name', 'Category', 'Record Date', 'Condition', 'Affected (%)', 'Follow-up Priority'];
         $sheet->fromArray([$headers], null, 'A1');
 
         $row = 2;
-        foreach ($inspections as $inspection) {
+        foreach ($topics as $topic) {
             $sheet->fromArray([[
-                $inspection->mural_code,
-                $inspection->mural_name,
-                $inspection->site_type,
-                $inspection->inspection_date->format('Y-m-d'),
-                $inspection->condition,
-                $inspection->affected_area_percent,
-                $inspection->follow_up_priority,
+                $topic->topic_code,
+                $topic->topic_name,
+                $topic->category,
+                $topic->record_date->format('Y-m-d'),
+                $topic->condition,
+                $topic->affected_percent,
+                $topic->follow_up_priority,
             ]], null, 'A' . $row++);
         }
 
@@ -62,22 +62,22 @@ class ReportController extends Controller
         $path = tempnam(sys_get_temp_dir(), 'xlsx');
         (new Xlsx($spreadsheet))->save($path);
 
-        return response()->download($path, 'mural-inspection-report.xlsx')->deleteFileAfterSend(true);
+        return response()->download($path, 'topic-report.xlsx')->deleteFileAfterSend(true);
     }
 
     private function filteredQuery(Request $request)
     {
         // One shared filter pipeline keeps the screen and both exports in sync.
-        $query = MuralInspection::query();
+        $query = Topic::query();
 
-        if ($request->filled('site_type')) {
-            $query->where('site_type', $request->string('site_type')->toString());
+        if ($request->filled('category')) {
+            $query->where('category', $request->string('category')->toString());
         }
         if ($request->filled('priority')) {
             $query->where('follow_up_priority', $request->string('priority')->toString());
         }
-        if ($request->filled('mural_code')) {
-            $query->where('mural_code', $request->string('mural_code')->toString());
+        if ($request->filled('topic_code')) {
+            $query->where('topic_code', $request->string('topic_code')->toString());
         }
 
         return $query;

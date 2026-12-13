@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "spiralweb/spiralweb-laravel",
     "type": "project",
-    "description": "Reusable Laravel 12 mural inspection template based on the Laravel and Breeze-style application structure.",
+    "description": "Reusable generic Laravel 12 CRUD template based on the Laravel and Breeze-style application structure.",
     "keywords": ["laravel", "breeze", "mural", "inspection", "template"],
     "license": "MIT",
     "require": {
@@ -62,9 +62,7 @@
         ],
         "post-create-project-cmd": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate --ansi",
-            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php artisan migrate --seed --graceful --ansi"
+            "@php artisan key:generate --ansi"
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"

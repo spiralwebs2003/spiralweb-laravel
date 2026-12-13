@@ -24,7 +24,8 @@ class AuthController extends Controller
 
         if (Auth::attempt([$field => $login, 'password' => $credentials['password']], $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('inspections.index'));
+            // CUSTOMIZATION 7: Change the post-login destination.
+            return redirect()->intended(route('topics.index'));
         }
 
         return back()

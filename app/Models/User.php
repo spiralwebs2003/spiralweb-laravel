@@ -25,9 +25,9 @@ class User extends Authenticatable
         'password',
     ];
 
-    public function muralInspections()
+    public function topics()
     {
-        return $this->hasMany(MuralInspection::class);
+        return $this->hasMany(Topic::class);
     }
 
     /**

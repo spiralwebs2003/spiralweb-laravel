@@ -4,19 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Mural Monitoring')</title>
+    <!-- CUSTOMIZATION 8: Change the application title and brand. -->
+    <title>@yield('title', 'Topic Management')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
     <div class="shell">
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-mark">M</div>
-                <div><strong>MuralWatch</strong><span>City Arts Office</span></div>
+                <div class="brand-mark">T</div>
+                <div><strong>SpiralWeb</strong><span>Application Template</span></div>
             </div>
             <nav>
-                <a class="{{ request()->routeIs('inspections.*') ? 'active' : '' }}" href="{{ route('inspections.index') }}">
-                    <span>▦</span> Inspections
+                <a class="{{ request()->routeIs('topics.*') ? 'active' : '' }}" href="{{ route('topics.index') }}">
+                    <span>▦</span> Topics
                 </a>
                 <a class="{{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                     <span>▤</span> Reports
@@ -31,7 +32,7 @@
             <header class="topbar">
                 <div>
                     <span class="eyebrow">Administration</span>
-                    <h1>@yield('heading', 'Public Mural Condition Monitoring')</h1>
+                    <h1>@yield('heading', 'Topic Management Template')</h1>
                 </div>
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
             </header>

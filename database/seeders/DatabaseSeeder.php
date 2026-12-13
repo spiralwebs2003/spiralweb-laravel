@@ -15,37 +15,39 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // CUSTOMIZATION 5: Change the demo administrator credentials.
         $admin = User::updateOrCreate(
-            ['email' => 'admin@mural.local'],
+            ['email' => 'admin@example.local'],
             [
-                'name' => 'Mural Administrator',
+                'name' => 'Template Administrator',
                 'username' => 'admin',
                 'password' => 'Admin123!',
             ]
         );
 
+        // CUSTOMIZATION 6: Replace the sample records with your own seed data.
         $records = [
-            ['MUR-001', 'Rivers of Home', 'Park', '2026-11-02', 'Good', 0, 'The mural is clean and fully legible.'],
-            ['MUR-001', 'Rivers of Home', 'Park', '2026-11-16', 'Peeling', 55, 'Paint is peeling along the lower central panel.'],
-            ['MUR-002', 'The Reading Tree', 'School', '2026-11-03', 'Faded', 19, 'Moderate color fading is visible in direct sunlight.'],
-            ['MUR-003', 'Market Morning', 'Public Market', '2026-11-04', 'Faded', 20, 'The eastern section shows fading and needs color restoration.'],
-            ['MUR-004', 'Hands of the Community', 'Community Center', '2026-11-05', 'Damaged', 8, 'A damaged section was found near the bottom edge.'],
-            ['MUR-005', 'Birds Over Davao', 'Park', '2026-11-06', 'Faded', 50, 'More than half of the painted surface has severe fading.'],
-            ['MUR-006', 'Our Shared Garden', 'School', '2026-11-09', 'Peeling', 12, 'Small peeling areas are developing around the border.'],
-            ['MUR-007', 'Colors of the Coast', 'Public Market', '2026-11-10', 'Good', 0, 'No significant deterioration observed.'],
+            ['TOP-001', 'Example Topic One', 'Category A', '2026-11-02', 'Good', 0, 'The first example record is complete.'],
+            ['TOP-001', 'Example Topic One', 'Category A', '2026-11-16', 'Peeling', 55, 'This example record needs scheduled follow-up.'],
+            ['TOP-002', 'Example Topic Two', 'Category B', '2026-11-03', 'Faded', 19, 'Replace this example with project data.'],
+            ['TOP-003', 'Example Topic Three', 'Category C', '2026-11-04', 'Faded', 20, 'Replace this example with project data.'],
+            ['TOP-004', 'Example Topic Four', 'Category D', '2026-11-05', 'Damaged', 8, 'This example demonstrates urgent priority.'],
+            ['TOP-005', 'Example Topic Five', 'Category A', '2026-11-06', 'Faded', 50, 'This example demonstrates urgent priority.'],
+            ['TOP-006', 'Example Topic Six', 'Category B', '2026-11-09', 'Peeling', 12, 'This example demonstrates scheduled priority.'],
+            ['TOP-007', 'Example Topic Seven', 'Category C', '2026-11-10', 'Good', 0, 'This example demonstrates routine priority.'],
         ];
 
-        foreach ($records as [$code, $name, $site, $date, $condition, $area, $notes]) {
-            $priority = \App\Models\MuralInspection::calculatePriority($condition, $area);
-            \App\Models\MuralInspection::updateOrCreate(
-                ['mural_code' => $code, 'inspection_date' => $date],
+        foreach ($records as [$code, $name, $category, $date, $condition, $area, $notes]) {
+            $priority = \App\Models\Topic::calculatePriority($condition, $area);
+            \App\Models\Topic::updateOrCreate(
+                ['topic_code' => $code, 'record_date' => $date],
                 [
                     'user_id' => $admin->id,
-                    'mural_name' => $name,
-                    'site_type' => $site,
+                    'topic_name' => $name,
+                    'category' => $category,
                     'condition' => $condition,
-                    'affected_area_percent' => $area,
-                    'inspection_notes' => $notes,
+                    'affected_percent' => $area,
+                    'record_notes' => $notes,
                     'follow_up_priority' => $priority,
                 ]
             );

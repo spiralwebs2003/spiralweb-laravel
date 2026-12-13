@@ -6,27 +6,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class MuralInspection extends Model
+class Topic extends Model
 {
+    // CUSTOMIZATION 3: Rename this model and update the fillable fields for your topic.
     use HasFactory;
 
     protected $fillable = [
         'user_id',
-        'mural_code',
-        'mural_name',
-        'site_type',
-        'inspection_date',
+        'topic_code',
+        'topic_name',
+        'category',
+        'record_date',
         'condition',
-        'affected_area_percent',
-        'inspection_notes',
+        'affected_percent',
+        'record_notes',
         'follow_up_priority',
     ];
 
     protected function casts(): array
     {
         return [
-            'inspection_date' => 'date',
-            'affected_area_percent' => 'integer',
+            'record_date' => 'date',
+            'affected_percent' => 'integer',
         ];
     }
 

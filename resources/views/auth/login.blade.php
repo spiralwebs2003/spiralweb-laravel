@@ -3,14 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in | MuralWatch</title>
+    <!-- CUSTOMIZATION 9: Change the login brand and wording. -->
+    <title>Sign in | SpiralWeb</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="login-body">
     <main class="login-card">
         <div class="login-brand">
-            <div class="brand-mark large">M</div>
-            <div><strong>MuralWatch</strong><span>Public Mural Condition Monitoring</span></div>
+            <div class="brand-mark large">S</div>
+            <div><strong>SpiralWeb</strong><span>Application Template</span></div>
         </div>
         <h1>Administrator sign in</h1>
         <p class="muted">Enter your account credentials to continue.</p>
