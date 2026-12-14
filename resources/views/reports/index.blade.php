@@ -39,7 +39,7 @@
             <strong>Import topics</strong>
             <div class="subtext">Upload .xlsx, .xls, or .csv files.</div>
         </div>
-        <a class="button secondary" href="{{ route('reports.import.template') }}">Download Template</a>
+        <a class="button secondary" href="{{ route('reports.import.template') }}">Download Sample</a>
     </div>
     <form method="POST" action="{{ route('reports.import') }}" enctype="multipart/form-data" class="search">
         @csrf

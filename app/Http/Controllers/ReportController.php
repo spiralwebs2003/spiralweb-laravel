@@ -86,7 +86,7 @@ class ReportController extends Controller
         $path = tempnam(sys_get_temp_dir(), 'xlsx');
         (new Xlsx($spreadsheet))->save($path);
 
-        return response()->download($path, 'topic-import-template.xlsx')->deleteFileAfterSend(true);
+        return response()->download($path, 'topic-import-sample.xlsx')->deleteFileAfterSend(true);
     }
 
     public function import(Request $request)

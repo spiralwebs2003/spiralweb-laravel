@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <!-- CUSTOMIZATION 8: Change the application title and brand. -->
     <title>@yield('title', 'Topic Management')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
@@ -13,7 +12,7 @@
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-mark">T</div>
-                <div><strong>SpiralWeb</strong><span>Application Template</span></div>
+                <div><strong>Topic</strong><span>Application</span></div>
             </div>
             <nav>
                 <a class="{{ request()->routeIs('topics.*') ? 'active' : '' }}" href="{{ route('topics.index') }}">
@@ -32,7 +31,7 @@
             <header class="topbar">
                 <div>
                     <span class="eyebrow">Administration</span>
-                    <h1>@yield('heading', 'Topic Management Template')</h1>
+                    <h1>@yield('heading', 'Topic Management')</h1>
                 </div>
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
             </header>

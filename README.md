@@ -1,118 +1,255 @@
-# SpiralWeb Generic Laravel Template
+# Topic Generic Laravel Project
 
-A reusable Laravel 12 CRUD template with login, topics, reports, PDF export, Excel export, SQLite support, and numbered customization guides.
+A reusable Laravel 12 CRUD project with official Laravel Breeze Blade authentication, topic management, report filtering, PDF export, and Excel/CSV import and export.
 
-The default domain is intentionally neutral. Replace `Topic`, `topic`, and `TopicController` with your own project concept.
+The default domain is intentionally neutral. Rename `Topic` and `topic` only for the parts of the project that represent your own domain.
 
-## Create a new project from this template
-
-After this repository has been pushed to GitHub:
+## Create a project
 
 ```bash
-composer create-project spiralweb/spiralweb-laravel my-new-project
-cd my-new-project
-copy .env.example .env
-php artisan key:generate
+composer create-project spiralweb/spiralweb-laravel my-project
+cd my-project
 ```
 
-For development from a Git clone:
+For an existing Git clone:
 
 ```bash
-git clone https://github.com/spiralwebs2003/spiralweb-laravel.git
-cd spiralweb-laravel
+git clone https://github.com/spiralwebs2003/spiralweb-laravel.git my-project
+cd my-project
 composer install
 npm install
-copy .env.example .env
-php artisan key:generate
-php artisan migrate --seed
 npm run build
 ```
 
-## Customization order
-
-Follow the numbered `CUSTOMIZATION 1` through `CUSTOMIZATION 9` comments after extracting the template:
-
-1. **Route name** — `routes/web.php`: rename `/topics` and resource names.
-2. **Domain choices** — `app/Http/Controllers/TopicController.php`: categories and condition values.
-3. **Model name and fields** — `app/Models/Topic.php`: rename the model and fillable fields.
-4. **Database columns** — `database/migrations/2026_12_04_000002_create_topics_table.php`: rename table and columns.
-5. **Demo login** — `database/seeders/DatabaseSeeder.php`: change the administrator email, username, and password.
-6. **Seed records** — `database/seeders/DatabaseSeeder.php`: replace the example topic records.
-7. **Post-login page** — `app/Http/Controllers/AuthController.php`: change the redirect route.
-8. **Application brand** — `resources/views/layouts/app.blade.php`: title and sidebar text.
-9. **Login brand** — `resources/views/auth/login.blade.php`: title and login card wording.
-
-After renaming `Topic`, use matching names in the model, controller, route, views, migration, and seeder. For example:
-
-```text
-Topic        -> Book
-topics       -> books
-TopicController -> BookController
-topic_code   -> book_code
-topic_name   -> book_name
-```
-
-## Requirements
-
-- PHP 8.2+
-- Composer
-- Node.js and npm
-- SQLite (enabled by default) or another Laravel-supported database
-
-## XAMPP / MySQL setup
+## XAMPP setup
 
 1. Start Apache and MySQL in XAMPP.
-2. Open phpMyAdmin and create a database named `spiralweb_template`, or change `DB_DATABASE` in `.env`.
-3. Copy and configure the environment file:
+2. Open phpMyAdmin and create a database, for example `topic_app`.
+3. Copy the environment file:
 
 ```bash
-composer install
 copy .env.example .env
 php artisan key:generate
-npm install
-npm run build
 ```
 
-Then create the tables and demo administrator:
-
-```bash
-php artisan migrate --seed
-```
-
-The default XAMPP MySQL values are:
+Configure `.env`:
 
 ```text
+APP_NAME=Topic
+APP_URL=http://localhost
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=spiralweb_template
+DB_DATABASE=topic_app
 DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-## Run
+Create the tables and demo records:
 
 ```bash
+php artisan migrate --seed
+npm install
+npm run build
 php artisan serve
 ```
 
 Open `http://127.0.0.1:8000`.
 
-## Demo administrator
+## Demo login
 
-- Email: `admin@example.local`
-- Username: `admin`
-- Password: `Admin123!`
+Breeze uses an email address:
 
-## Import and export
+```text
+Email: admin@example.local
+Password: Admin123!
+```
 
-- Open **Reports** to upload `.xlsx`, `.xls`, or `.csv` files.
-- Download **Topic Import Template** for the required column names.
-- Import updates existing records with the same topic code and record date.
-- PDF and Excel exports respect the selected report filters.
+The demo username is `admin`, but the default Breeze login field is `email`.
 
-Import column names:
+## Included features
+
+- Laravel Breeze Blade authentication
+- Registration, login, logout, password reset, profile, and email verification
+- Topic create, read, update, and delete operations
+- Topic search
+- Category and priority filters
+- PDF report export
+- Excel report export
+- Excel/CSV topic import
+- Import sample download
+- XAMPP MySQL configuration
+
+## Customization order
+
+Follow this order after extracting or creating the project.
+
+### 1. Application name
+
+Change `APP_NAME` in `.env`.
+
+Change the visible brand in [app.blade.php](resources/views/layouts/app.blade.php):
+
+```blade
+<strong>Topic</strong>
+<span>Application</span>
+```
+
+### 2. Resource route
+
+Change `topics` in [web.php](routes/web.php):
+
+```php
+Route::resource('topics', TopicController::class);
+```
+
+Example:
+
+```php
+Route::resource('books', TopicController::class);
+```
+
+Then change topic route references in the Blade views from `topics.*` to `books.*`.
+
+### 3. Domain choices
+
+Change categories and conditions in [TopicController.php](app/Http/Controllers/TopicController.php).
+
+```php
+private const CATEGORIES = ['Category A', 'Category B'];
+private const CONDITIONS = ['Good', 'Faded', 'Peeling', 'Damaged'];
+```
+
+### 4. Model
+
+Rename or keep [Topic.php](app/Models/Topic.php). Change its `$fillable` and casts.
+
+For a simple table rename, add:
+
+```php
+protected $table = 'books';
+```
+
+For full renaming, change `Topic` to `Book`, `topic_code` to `book_code`, and `topic_name` to `book_name` consistently.
+
+### 5. Database migration
+
+Change [create_topics_table.php](database/migrations/2026_12_04_000002_create_topics_table.php):
+
+```php
+Schema::create('topics', function (Blueprint $table) {
+```
+
+Example:
+
+```text
+topics       -> books
+topic_code   -> book_code
+topic_name   -> book_name
+category     -> category
+record_date  -> published_date
+record_notes -> description
+```
+
+After changing migrations, use a new database or reset development data:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Do not use `migrate:fresh` when existing records must be kept.
+
+### 6. Model relationship
+
+Update [User.php](app/Models/User.php) if renaming the topic relationship:
+
+```php
+public function topics()
+{
+    return $this->hasMany(Topic::class);
+}
+```
+
+### 7. Demo account
+
+Change the administrator in [DatabaseSeeder.php](database/seeders/DatabaseSeeder.php).
+
+The seeder updates the existing `admin` username safely:
+
+```php
+['username' => 'admin']
+```
+
+Change its email and password carefully.
+
+### 8. Seed records
+
+Replace the `$records` array in [DatabaseSeeder.php](database/seeders/DatabaseSeeder.php) with your own data.
+
+### 9. Post-login destination
+
+Change [AuthenticatedSessionController.php](app/Http/Controllers/Auth/AuthenticatedSessionController.php):
+
+```php
+return redirect()->intended(route('topics.index', absolute: false));
+```
+
+To keep login on Topics, no change is required.
+
+### 10. Views
+
+Update labels and variables in:
+
+```text
+resources/views/topics/
+resources/views/reports/
+resources/views/layouts/app.blade.php
+```
+
+Use the same field names as the model and migration.
+
+### 11. Import and export
+
+[ReportController.php](app/Http/Controllers/ReportController.php) contains PDF, Excel, and spreadsheet-import code.
+
+When renaming fields, update:
+
+- Excel import headers
+- Excel export headers
+- PDF table headings
+- Report filter names
+- `$headerMap` in `import()`
+- The import sample generated by `downloadImportTemplate()`
+
+The default import columns are:
 
 ```text
 Topic Code | Topic Name | Category | Record Date | Condition | Affected (%) | Record Notes
+```
+
+## Simple rename example
+
+For a library project:
+
+```text
+Topic       -> Book
+topics      -> books
+topic_code  -> book_code
+topic_name  -> book_title
+category    -> category
+record_date -> published_date
+record_notes -> description
+```
+
+Keep all route names, controller variables, Blade fields, migration columns, seeder keys, and export/import headers synchronized.
+
+## Run and test
+
+```bash
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
+php artisan test
 ```

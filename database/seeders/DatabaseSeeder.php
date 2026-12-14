@@ -17,10 +17,10 @@ class DatabaseSeeder extends Seeder
     {
         // CUSTOMIZATION 5: Change the demo administrator credentials.
         $admin = User::updateOrCreate(
-            ['email' => 'admin@example.local'],
+            ['username' => 'admin'],
             [
-                'name' => 'Template Administrator',
-                'username' => 'admin',
+                'name' => 'Topic Administrator',
+                'email' => 'admin@example.local',
                 'password' => 'Admin123!',
             ]
         );
